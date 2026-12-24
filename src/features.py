@@ -7,8 +7,7 @@ FEATURES = ["store", "item", "dow", "month", "day", "week",
             "lag_28", "lag_35", "lag_364", "roll7", "roll28", "ly_level", "growth"]
 
 
-def load_features(path="data/raw/train.csv"):
-    df = pd.read_csv(path, parse_dates=["date"])
+def make_features(df):
     df = df.sort_values(KEYS + ["date"]).reset_index(drop=True)
 
     # Har feature sirf >= 28 din purane data se banta hai, isliye 28 din aage ki
@@ -28,3 +27,7 @@ def load_features(path="data/raw/train.csv"):
     df["store"] = df["store"].astype("category")
     df["item"] = df["item"].astype("category")
     return df
+
+
+def load_features(path="data/raw/train.csv"):
+    return make_features(pd.read_csv(path, parse_dates=["date"]))

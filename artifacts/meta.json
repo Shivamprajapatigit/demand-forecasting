@@ -1,0 +1,8 @@
+{
+  "model": "LightGBM (poisson), 13 features, 28-day horizon",
+  "trained_through": "2017-12-31",
+  "trained_at": "2026-12-24T10:24:36+00:00",
+  "training_rows": 913000,
+  "backtest_wape": 0.1062,
+  "baseline_wape": 0.1772
+}
