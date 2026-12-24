@@ -1,8 +1,14 @@
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import RedirectResponse
 from forecast import forecast_series, load
 
 app = FastAPI(title="Demand Forecast API")
 booster, history, meta = load()
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/docs")
 
 
 @app.get("/health")
