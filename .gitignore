@@ -2,3 +2,5 @@
 data/
 __pycache__/
 mlruns/
+models/
+reports/oof_predictions.csv
