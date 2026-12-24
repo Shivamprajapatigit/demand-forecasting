@@ -4,3 +4,5 @@ __pycache__/
 mlruns/
 models/
 reports/oof_predictions.csv
+mlflow.db
+mlartifacts/
