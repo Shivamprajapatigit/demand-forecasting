@@ -1,8 +1,13 @@
 # Demand Forecasting with MLOps
 
+![tests](https://github.com/Shivamprajapatigit/demand-forecasting/actions/workflows/tests.yml/badge.svg)
+
 Forecasts daily unit sales for 50 items across 10 stores, 28 days ahead.
 Covers leakage-safe features, rolling-origin backtesting, MLflow tracking,
 a FastAPI service in Docker, and a simple forecast monitor.
+
+**Live demo:** https://demand-forecasting.onrender.com/docs
+(Hosted on Render's free tier. It sleeps after 15 minutes without traffic, so the first request can take about a minute.)
 
 ## Data
 Kaggle "Store Item Demand Forecasting Challenge" `train.csv`:
@@ -72,4 +77,4 @@ curl "http://localhost:8000/forecast?store=1&item=1"
 - Only 5 backtest windows, all from the last 5 months of the data.
 - The monitor was tested with **simulated** shocks (sales scaled down), not real drift. Its thresholds were chosen by hand, not tuned.
 - No input-distribution drift check yet.
-- Docker image was built and run locally only; it is not deployed anywhere.
+- Deployed on a free Render instance for demo only: no autoscaling, no authentication, and it sleeps when idle.
